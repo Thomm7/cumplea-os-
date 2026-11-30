@@ -215,6 +215,20 @@ volumeSlider.addEventListener('input', () => {
 audio.addEventListener('pause', () => { isPlaying = false; updatePlayBtn(); });
 audio.addEventListener('play',  () => { isPlaying = true;  updatePlayBtn(); });
 
+/* ── Tarjeta de distancia — IntersectionObserver ──── */
+const distanceCard = document.querySelector('.distance-card');
+if (distanceCard) {
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        distanceCard.classList.add('distance-visible');
+        observer.unobserve(distanceCard);
+      }
+    });
+  }, { threshold: 0.3 });
+  observer.observe(distanceCard);
+}
+
 /* ── Reiniciar sobres ─────────────────────────────── */
 btnReset.addEventListener('click', () => {
   resetReadState();

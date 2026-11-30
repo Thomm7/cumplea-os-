@@ -529,6 +529,182 @@ body {
 }
 
 /* ══════════════════════════════════════════════════════
+   TARJETA DE DISTANCIA
+   ══════════════════════════════════════════════════════ */
+.distance-card {
+  margin-top: 2.4rem;
+  background: linear-gradient(145deg, #fff, var(--rose-lightest));
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-soft);
+  padding: 2rem 1.6rem 1.8rem;
+  text-align: center;
+  overflow: hidden;
+}
+
+/* ── Ruta con pines ───────────────────────────────── */
+.distance-route {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  margin-bottom: 1.6rem;
+}
+
+/* Pin */
+.distance-pin {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: .35rem;
+  flex-shrink: 0;
+}
+.pin-icon {
+  filter: drop-shadow(0 2px 6px rgba(136, 14, 79, .18));
+  animation: pinBounce 2.5s ease-in-out infinite;
+}
+.distance-pin:nth-child(3) .pin-icon {
+  animation-delay: .4s;
+}
+
+@keyframes pinBounce {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-5px); }
+}
+
+.pin-label {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: .92rem;
+  color: var(--rose-wine);
+  white-space: nowrap;
+}
+
+/* ── Línea punteada animada ───────────────────────── */
+.distance-line {
+  position: relative;
+  flex: 1;
+  min-width: 80px;
+  max-width: 320px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  margin: 0 .6rem;
+}
+
+.distance-line-track {
+  width: 100%;
+  height: 0;
+  border-top: 3px dashed var(--rose-blush);
+  position: relative;
+}
+
+/* Animación de puntos viajeros (sutil brillo en la línea) */
+.distance-line-track::after {
+  content: '';
+  position: absolute;
+  top: -3px;
+  left: 0;
+  width: 30%;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, var(--rose-mid), transparent);
+  animation: lineShimmer 3s linear infinite;
+  border-radius: 2px;
+}
+
+@keyframes lineShimmer {
+  0%   { left: -30%; }
+  100% { left: 100%; }
+}
+
+/* Elemento viajero (corazón + avión alternados) */
+.distance-traveler {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  transform: translate(-50%, -50%);
+  animation: travelAcross 5s ease-in-out infinite;
+  font-size: 1.2rem;
+  filter: drop-shadow(0 2px 4px rgba(136, 14, 79, .2));
+  z-index: 2;
+}
+
+.traveler-heart,
+.traveler-plane {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  transition: opacity .4s ease;
+}
+
+/* Alterna entre corazón y avión con CSS */
+.traveler-heart {
+  opacity: 1;
+  animation: travelerSwap 5s ease-in-out infinite;
+}
+.traveler-plane {
+  opacity: 0;
+  animation: travelerSwapAlt 5s ease-in-out infinite;
+}
+
+@keyframes travelAcross {
+  0%   { left: 8%; }
+  50%  { left: 92%; }
+  100% { left: 8%; }
+}
+
+@keyframes travelerSwap {
+  0%, 44%  { opacity: 1; }
+  50%, 94% { opacity: 0; }
+  100%     { opacity: 1; }
+}
+@keyframes travelerSwapAlt {
+  0%, 44%  { opacity: 0; }
+  50%, 94% { opacity: 1; }
+  100%     { opacity: 0; }
+}
+
+/* ── Cita de distancia ────────────────────────────── */
+.distance-quote {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.08rem;
+  line-height: 1.6;
+  color: var(--rose-deep);
+  max-width: 440px;
+  margin: 0 auto;
+  padding: .6rem 0 0;
+  position: relative;
+}
+.distance-quote::before {
+  content: '';
+  display: block;
+  width: 50px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--rose-blush), transparent);
+  margin: 0 auto .8rem;
+}
+
+/* Aparición suave al hacer scroll */
+.distance-card {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity .7s ease, transform .7s ease;
+}
+.distance-card.distance-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ── Responsive distancia ─────────────────────────── */
+@media (max-width: 400px) {
+  .distance-card { padding: 1.4rem 1rem 1.4rem; }
+  .pin-label { font-size: .78rem; }
+  .distance-quote { font-size: .95rem; }
+  .distance-traveler { font-size: 1rem; }
+}
+
+/* ══════════════════════════════════════════════════════
    PIE DE PÁGINA
    ══════════════════════════════════════════════════════ */
 .footer {
